@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Signup</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body class="center">
+
+<div class="box">
+  <h2>Create Account</h2>
+
+  <input id="username" placeholder="Username">
+  <input id="email" placeholder="Email">
+  <input id="password" type="password" placeholder="Password">
+
+  <button onclick="signup()">Signup</button>
+</div>
+
+<script src="script.js"></script>
+<script>
+async function signup(){
+  const res = await fetch(API+"/auth/register",{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({
+      username:username.value,
+      email:email.value,
+      password:password.value
+    })
+  });
+
+  if(res.ok){
+    alert("Account created");
+    location.href="index.html";
+  }else{
+    alert("Error");
+  }
+}
+</script>
+
+</body>
+</html>
