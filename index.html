@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Focus Data Hub</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- ONBOARDING -->
+<div id="onboard" class="modal hidden">
+  <div class="modal-box">
+    <h2>Welcome 👋</h2>
+    <p>Choose your mode:</p>
+
+    <button onclick="setMode('buyer')">Buy Data</button>
+    <button onclick="setMode('reseller')">Earn Money</button>
+  </div>
+</div>
+
+<!-- APP -->
+<div class="app">
+
+  <div class="sidebar">
+    <h2>Focus Data Hub</h2>
+
+    <div class="card">
+      <p>Wallet</p>
+      <h3 id="balance">GHS 0</h3>
+    </div>
+
+    <button onclick="quickBuy('MTN',5)">Buy MTN 1GB</button>
+    <button onclick="quickBuy('Telecel',4.5)">Buy Telecel 1GB</button>
+  </div>
+
+  <div class="main">
+
+    <div class="header">
+      <span>Data Assistant</span>
+    </div>
+
+    <div id="chat" class="chat"></div>
+
+    <div class="input">
+      <input id="input" placeholder="Buy 1GB MTN 024xxxxxxx">
+      <button onclick="sendMessage()">Send</button>
+    </div>
+
+    <div class="tx">
+      <h3>Transactions</h3>
+      <table>
+        <tbody id="txTable"></tbody>
+      </table>
+    </div>
+
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
